@@ -1,61 +1,29 @@
-# 徐宁的项目与技术笔记
+# 徐宁的技术博客
 
-<<<<<<< HEAD
-你好，我是徐宁。这个网站放着我做过的项目，也放着做项目时留下的技术笔记。我更关心一个功能为什么这样设计、遇到问题怎样定位，以及下一次会如何改进。
+你好，我是徐宁。我把开发中遇到的问题写在这里：一个页面怎样把数据讲清楚，组件之间的状态怎样保持一致，接口和数据库怎样配合，以及 Agent 的能力该怎样验证。
 
-想先了解作品，可以从[网站首页](./)进入；想直接读具体问题，下面的文章链接更适合按兴趣挑选。
-
-## 打包后的目录怎么看
-
-这份目录是一套可以直接访问的静态网站：`index.html` 是首页，`projects/` 下的子目录是各项目的介绍页，`blog/` 下的子目录是独立文章，`blog/series/` 用来按系列浏览。`images/projects/` 存放项目展示图片，`assets/` 存放页面运行需要的样式与脚本，`resume/` 提供简历页面和 PDF。
-
-项目页先讲产品要解决什么、有哪些主要功能，再展开我负责的部分和技术取舍；博客则把其中值得单独讨论的问题写透。以下链接直接打开具体文章，不需要在项目目录里寻找源文件。
+下面是我建议的阅读顺序。每个标题都指向博客中的文章页面；如果想自己挑主题，也可以直接打开[博客总览](https://featherlush.github.io/blog/)。
 
 ## 前端：组件、状态与数据表达
 
-- [Vue 3 组件与组合式逻辑](./blog/vue3-composition-patterns/)：组件该拆到什么程度，复用逻辑时怎样避免把依赖藏起来。
-- [Pinia 与 composable 的状态边界](./blog/pinia-vs-composable-state/)：哪些状态需要跨页面共享，哪些留在局部更容易维护。
-- [TypeScript 在 Vue 项目中的边界](./blog/typescript-vue-boundaries/)：从接口响应到组件属性，梳理类型约束真正能挡住的错误。
-- [海洋产业统计看板的图表实现](./blog/marine-statistics-echarts-dashboard/)：多种统计视图如何表达同一批业务数据。
-- [数据看板中的指标口径](./blog/dashboard-metric-contract/)：图表画出来之前，先把时间范围、单位与汇总规则说清楚。
-- [Vite 分包与内容清单](./blog/vite-chunking-content-manifest/)：内容型站点文章增多后，怎样控制构建产物与页面加载范围。
+- [Vue 3 组件与组合式逻辑](https://featherlush.github.io/blog/vue3-composition-patterns/)：组件该拆到什么程度，复用逻辑时怎样避免把依赖藏起来。
+- [Pinia 与 composable 的状态边界](https://featherlush.github.io/blog/pinia-vs-composable-state/)：哪些状态需要跨页面共享，哪些留在局部更容易维护。
+- [TypeScript 在 Vue 项目中的边界](https://featherlush.github.io/blog/typescript-vue-boundaries/)：从接口响应到组件属性，梳理类型约束真正能挡住的错误。
+- [海洋产业统计看板的图表实现](https://featherlush.github.io/blog/marine-statistics-echarts-dashboard/)：多种统计视图如何表达同一批业务数据。
+- [数据看板中的指标口径](https://featherlush.github.io/blog/dashboard-metric-contract/)：图表画出来之前，先把时间范围、单位与汇总规则说清楚。
+- [Vite 分包与内容清单](https://featherlush.github.io/blog/vite-chunking-content-manifest/)：内容型站点文章增多后，怎样控制构建产物与页面加载范围。
 
 ## 后端：接口、数据与一致性
 
-- [究理 APP 的 REST 接口设计](./blog/jlapp-rest-api-design/)：把学习流程拆成资源与操作，再处理参数校验和错误反馈。
-- [Flask 项目的数据库结构演进](./blog/travel-flask-schema-migration/)：需求变化时如何迁移表结构，而不让开发数据和运行环境失去同步。
-- [学习积分的一致性问题](./blog/learning-points-consistency/)：积分、答题记录与重复请求之间，哪些约束应由服务端保证。
+- [究理 APP 的 REST 接口设计](https://featherlush.github.io/blog/jlapp-rest-api-design/)：把学习流程拆成资源与操作，再处理参数校验和错误反馈。
+- [Flask 项目的数据库结构演进](https://featherlush.github.io/blog/travel-flask-schema-migration/)：需求变化时如何迁移表结构，而不让开发数据和运行环境失去同步。
+- [学习积分的一致性问题](https://featherlush.github.io/blog/learning-points-consistency/)：积分、答题记录与重复请求之间，哪些约束应由服务端保证。
 
 ## Agent 与 AI：从学习路线到工程约束
 
-- [五个递进 Demo，把 Agent 技术一层层练出来](./blog/agent-demo-ladder/)：从结构化输出、RAG 到工具调用与状态恢复，每一步都有可检查的目标。这是一份练习设计，文中会明确区分计划与已经完成的实践。
-- [Agent 工具调用的接口约定](./blog/agent-tool-contracts/)：工具输入输出怎样定义，才能让失败可以定位、重试有边界。
-- [Agent 运行状态与评估](./blog/agent-run-state-and-evaluation/)：多步任务如何记录过程、控制停止条件，并用固定样例检查结果。
-- [这些年 AI 发展带给开发者的变化](./blog/ai-years-reflections/)：回看几个关键节点，聊聊工具变快之后，哪些工程判断反而更重要。
+- [五个递进 Demo，把 Agent 技术一层层练出来](https://featherlush.github.io/blog/agent-demo-ladder/)：从结构化输出、RAG 到工具调用与状态恢复，每一步都有可检查的目标。这是一份练习设计，文中会明确区分计划与已经完成的实践。
+- [Agent 工具调用的接口约定](https://featherlush.github.io/blog/agent-tool-contracts/)：工具输入输出怎样定义，才能让失败可以定位、重试有边界。
+- [Agent 运行状态与评估](https://featherlush.github.io/blog/agent-run-state-and-evaluation/)：多步任务如何记录过程、控制停止条件，并用固定样例检查结果。
+- [这些年 AI 发展带给开发者的变化](https://featherlush.github.io/blog/ai-years-reflections/)：回看几个关键节点，聊聊工具变快之后，哪些工程判断反而更重要。
 
-更多文章可以从[博客总览](./blog/)继续浏览。如果你想了解我的经历，可以看[前端工程师简历 PDF](./resume/徐宁-前端工程师.pdf)。欢迎通过 [1347087124@qq.com](mailto:1347087124@qq.com) 联系我。
-=======
-你好，我是徐宁，杭州电子科技大学数字媒体技术专业学生。这里放着我做过的项目，以及做完项目后继续追问的问题：一个页面怎样把数据讲清楚，接口和状态怎样接得稳，AI 能力什么时候真正帮得上忙。
-
-如果你是第一次来，可以先看[项目展示](./projects/)，再从感兴趣的项目进入详细说明。项目简介介绍产品本身；详情里会写清我的工作、团队分工、实现取舍和仍待解决的问题。[博客](./blog/)则收录更具体的技术笔记与复盘。
-
-## 几个值得先看的项目
-
-- [AI 聊天档案室与小说编辑器](./projects/ai-document/)：导入并检索历史 AI 对话，按作品、章节和分支组织小说草稿；写作时可以控制发送给模型的上下文。也可以[打开在线演示](https://gicp.fun/s/ukjc2a/#/)看看实际界面。
-- [电脉智绘·数据工作台](./projects/electricity-forecast/)：把数据选择、预测参数、时序曲线、层级节点和异常列表放在同一条分析路径里，重点是多个组件在条件变化时保持一致。
-- [海洋产业数据看板](./projects/marine-industry/)：面向企业客户的统计页面，用地图、产业结构和季度趋势呈现不同地区的海洋产业指标。这是我在实习期间参与的项目。
-- [究理 APP](./projects/jiuli-app/)：面向中小学生的科学学习应用，把内容浏览、闯关答题、错题回看和讨论连接起来，包含移动端与服务端实践。
-- [旅游 APP](./projects/travel-app/)：围绕景点浏览、帖子与行程管理展开，配套内容管理入口，让移动端展示的数据可以维护和更新。
-
-## 从哪里开始读博客
-
-想看前端实现，可以从 [Vue.js 手记](./blog/series/vue-notes/) 和 [D3.js 手记](./blog/series/d3-notes/) 开始；前者写组件、状态与路由，后者写图表和数据表达。想看接口与数据，可以读 [Flask 手记](./blog/series/flask-notes/) 和 [Express.js 手记](./blog/series/express-notes/)。
-
-我也在整理 [Agent 工程笔记](./blog/series/agent-engineering/)：从结构化输出、检索和工具调用，逐步走向状态管理与评估。这里会区分已经做出的项目、正在练习的 Demo 和尚未实现的设想，不把学习计划写成上线经历。
-
-## 关于这些记录
-
-项目不是只看最后一张截图。我尽量写明它想解决什么、当前版本做到哪一步，以及用户真的使用时可能遇到什么问题。文章也会保留后来改变的判断；有些改进只是复盘后的想法，并非当时就已交付的功能。
-
-如果你想了解我的经历，可以看[简历页](./resume/)或[下载前端工程师简历 PDF](./resume/徐宁-前端工程师.pdf)。欢迎通过 [1347087124@qq.com](mailto:1347087124@qq.com) 联系我，也可以看看我的 [GitHub](https://github.com/Featherlush)。
->>>>>>> ffb92d897ce0c01dca9dd04f1e76644cf683f8a7
+文章会继续更新。我会尽量写清楚问题发生的场景、当时如何判断，以及哪些只是后续打算验证的想法。欢迎通过 [1347087124@qq.com](mailto:1347087124@qq.com) 交流。
