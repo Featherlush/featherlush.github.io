@@ -1,141 +1,25 @@
-# 个人作品集 · 静态站点部署包
+# 徐宁的项目与技术笔记
 
-本目录是 `npm run build` 生成的**生产环境静态文件**，可直接上传到任意静态托管服务（GitHub Pages、Nginx、Cloudflare Pages 等）。
+你好，我是徐宁，杭州电子科技大学数字媒体技术专业学生。这里放着我做过的项目，以及做完项目后继续追问的问题：一个页面怎样把数据讲清楚，接口和状态怎样接得稳，AI 能力什么时候真正帮得上忙。
 
-> **请勿在本目录手改业务内容。** 页面、博客、项目与简历文案均在源码仓库的 `content/` 与 `src/` 中维护，修改后重新构建并覆盖部署。
+如果你是第一次来，可以先看[项目展示](./projects/)，再从感兴趣的项目进入详细说明。项目简介介绍产品本身；详情里会写清我的工作、团队分工、实现取舍和仍待解决的问题。[博客](./blog/)则收录更具体的技术笔记与复盘。
 
----
+## 几个值得先看的项目
 
-## 目录说明
+- [AI 聊天档案室与小说编辑器](./projects/ai-document/)：导入并检索历史 AI 对话，按作品、章节和分支组织小说草稿；写作时可以控制发送给模型的上下文。也可以[打开在线演示](https://gicp.fun/s/ukjc2a/#/)看看实际界面。
+- [电脉智绘·数据工作台](./projects/electricity-forecast/)：把数据选择、预测参数、时序曲线、层级节点和异常列表放在同一条分析路径里，重点是多个组件在条件变化时保持一致。
+- [海洋产业数据看板](./projects/marine-industry/)：面向企业客户的统计页面，用地图、产业结构和季度趋势呈现不同地区的海洋产业指标。这是我在实习期间参与的项目。
+- [究理 APP](./projects/jiuli-app/)：面向中小学生的科学学习应用，把内容浏览、闯关答题、错题回看和讨论连接起来，包含移动端与服务端实践。
+- [旅游 APP](./projects/travel-app/)：围绕景点浏览、帖子与行程管理展开，配套内容管理入口，让移动端展示的数据可以维护和更新。
 
-```
-dist/
-├── index.html          # 站点入口（首页）
-├── 404.html            # SPA 兜底页（与 index.html 相同，供托管平台回退）
-├── logo.svg            # 站点图标
-├── assets/             # 打包后的 JS、CSS（文件名含 content hash）
-├── images/             # 图片等静态资源
-├── resume/             # 简历 PDF 等下载文件
-├── about/              # 一级路由实体页（History 模式直链用）
-├── experience/
-├── projects/           # 含各项目 slug 子目录
-├── blog/               # 含各文章 id 与 series 子目录
-├── contact/
-├── resume/
-└── README.md           # 本说明
-```
+## 从哪里开始读博客
 
-构建脚本 `scripts/postbuild-github-pages.mjs` 会在打包后为已知路由生成 `{path}/index.html`，避免用户直接打开深层链接时出现 404。
+想看前端实现，可以从 [Vue.js 手记](./blog/series/vue-notes/) 和 [D3.js 手记](./blog/series/d3-notes/) 开始；前者写组件、状态与路由，后者写图表和数据表达。想看接口与数据，可以读 [Flask 手记](./blog/series/flask-notes/) 和 [Express.js 手记](./blog/series/express-notes/)。
 
----
+我也在整理 [Agent 工程笔记](./blog/series/agent-engineering/)：从结构化输出、检索和工具调用，逐步走向状态管理与评估。这里会区分已经做出的项目、正在练习的 Demo 和尚未实现的设想，不把学习计划写成上线经历。
 
-## 如何生成
+## 关于这些记录
 
-在源码仓库根目录执行：
+项目不是只看最后一张截图。我尽量写明它想解决什么、当前版本做到哪一步，以及用户真的使用时可能遇到什么问题。文章也会保留后来改变的判断；有些改进只是复盘后的想法，并非当时就已交付的功能。
 
-```bash
-npm install
-npm run build
-```
-
-流程说明：
-
-1. `prebuild`：生成博客与项目清单（`src/generated/*-manifest.json`）
-2. `vite build`：输出本目录
-3. `postbuild`：写入 `404.html` 与各路由 `index.html`
-
-本地预览构建结果：
-
-```bash
-npm run preview
-```
-
----
-
-## 部署方式
-
-### 1. GitHub Pages（推荐）
-
-源码仓库已配置 Actions（`.github/workflows/deploy-github-pages.yml`）：
-
-- 推送到 `main` / `master` 分支后自动构建并发布
-- 产物目录为本 `dist` 文件夹
-
-若**手动**将本目录推送到 Pages 仓库或 `gh-pages` 分支：
-
-```bash
-# 在 dist 目录内（示例）
-git add .
-git commit -m "deploy: update site"
-git push origin master
-```
-
-仓库 Settings → Pages 中选择对应分支与根目录即可。
-
-当前站点默认 `base: '/'`，适用于 **username.github.io** 根域名。若改为子路径托管（如 `/repo-name/`），需在源码 `vite.config.js` 设置 `base` 后重新构建。
-
-### 2. Nginx
-
-将本目录内容放到站点根目录，并配置 History 路由回退：
-
-```nginx
-location / {
-    try_files $uri $uri/ /index.html;
-}
-```
-
-### 3. Cloudflare Pages / 其他静态托管
-
-- **构建命令**：在源码仓库执行 `npm run build`（或在 CI 中构建）
-- **输出目录**：`dist`
-- **SPA 回退**：将所有未匹配路径指向 `/index.html`（Cloudflare Pages 可选「Single Page Application」模式）
-
----
-
-## 部署检查清单
-
-发布前建议确认：
-
-- [ ] 首页、介绍、经历、项目、博客、简历、联系页均可打开
-- [ ] 直接访问深层链接（如 `/blog/xxx`、`/projects/xxx`）返回 200 而非 404
-- [ ] 夜间模式、简历 PDF 下载、Giscus 评论（联系页）正常
-- [ ] 浏览器无 JS/CSS 404（尤其子路径部署时检查 `base`）
-
----
-
-## 缓存说明
-
-- `assets/` 内文件名带 hash，可长期缓存
-- `index.html` 与各路由 `index.html` 建议较短缓存，便于发布后尽快生效
-- 若更新后仍看到旧版，清除 CDN 或浏览器缓存后再试
-
----
-
-## 技术概要
-
-| 项目 | 说明 |
-|------|------|
-| 框架 | Vue 3 + Vue Router（History 模式） |
-| 构建 | Vite 4 |
-| 内容 | Markdown 驱动，构建时打入 JS chunk |
-| 评论 | Giscus（GitHub Discussions，配置见源码 `content/profile/site.json`） |
-| 后端 | 无；纯静态站点 |
-
----
-
-## 常见问题
-
-**Q：可以直接改 dist 里的 HTML 吗？**  
-A：下次 `npm run build` 会覆盖。请在源码修改后重新构建。
-
-**Q：为什么有很多重复的 index.html？**  
-A：为支持 History 路由直链。每个文件内容相同，由 Vue Router 在浏览器端解析真实页面。
-
-**Q：需要上传 node_modules 吗？**  
-A：不需要。部署包仅包含本目录内的静态文件。
-
----
-
-## 源码仓库
-
-开发与内容维护请回到 PersonalIntroduction 源码项目，参见根目录 `README.md`。
+如果你想了解我的经历，可以看[简历页](./resume/)或[下载前端工程师简历 PDF](./resume/徐宁-前端工程师.pdf)。欢迎通过 [1347087124@qq.com](mailto:1347087124@qq.com) 联系我，也可以看看我的 [GitHub](https://github.com/Featherlush)。
